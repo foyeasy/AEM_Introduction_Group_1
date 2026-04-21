@@ -1,0 +1,110 @@
+\documentclass[12pt, oneside, hidelinks]{report}
+\usepackage{IEEEtrantools}
+
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+ }
+\linespread{1.5}
+\usepackage{hyperref}
+\usepackage{mathptmx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[style=ieee]{biblatex}
+\usepackage{ragged2e}
+\usepackage[inline]{enumitem}
+\usepackage{pifont}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[list=true]{subcaption}
+\usepackage{bookmark}
+\addbibresource{References.bib}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm} 
+\usepackage{algpseudocode} 
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{float} 
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{Rule}{Rule}
+\numberwithin{definition}{chapter}
+\numberwithin{theorem}{chapter}  
+\numberwithin{lemma}{chapter}  
+\numberwithin{Rule}{chapter}  
+\numberwithin{equation}{chapter} 
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+\usepackage[super]{nth} 
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{placeins}
+\usepackage{pdfpages}
+\usepackage{attachfile2}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{csquotes}
+\usepackage{fancyhdr}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead{}
+\fancyhead[L]{SHORTENED TITLE}
+\fancyhead[R]{Student ID: .......}
+
+\pagenumbering{roman}
+\usepackage{titlesec}
+\titlespacing{\chapter}{0pt}{*4}{*2.5}
+
+\titleformat{\chapter}{\normalfont\huge\bf}{\thechapter}{20pt}{\huge\bf}
+
+
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+      \perdatasource{references.bib}
+      \step[fieldset=keywords, fieldvalue={, primary}, append]
+    }
+    \map{
+      \perdatasource{biblio.bib}
+      \step[fieldset=keywords, fieldvalue={, secondary}, append]
+    }
+  }
+}
+\input{Formatting}
+\setcounter{tocdepth}{3} % allow only sections (not subsections in table of contents)
+
+\begin{document}
+\input{Front/Title_page}
+
+% \cleardoublepage
+% \phantomsection
+% \pdfbookmark{\contentsname}{toc}
+% \tableofcontents
+% \label{toc}
+
+% \cleardoublepage
+% \addcontentsline{toc}{chapter}{List of Figures}
+% \listoffigures
+% \label{lof}
+
+% \cleardoublepage
+
+% \pagenumbering{arabic}
+\input{Main/Introduction}
+% \appendix
+% \input{End/Appendix}
+% \printbibliography[ title= References]\addcontentsline{toc}{chapter}{References}
+\end{document}

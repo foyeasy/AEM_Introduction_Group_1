@@ -1,0 +1,603 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Introduction}
+\label{chap:Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Applied Engineering Mathematics serves as the critical link between theoretical mathematics and the practical real-life challenges of engineering. It provides the mathematical models and solutions necessary to analyze, simulate, and solve complex problems in diverse engineering disciplines. \\
+For instance, mathematical models such as differential equations and boundary value problems are indispensable for describing phenomena like heat conduction, structural deflection, and fluid dynamics. Numerical solutions, including finite element methods (FEM) and finite difference methods, transform these models into computational frameworks that engineers can use to predict real-world behaviors with precision. The key steps to solve engineering problems are:
+\begin{itemize}
+    \item Identify the real-world problem that is to be solved.
+    \item Translate the problem into a well-defined mathematical framework.
+    \item Make assumptions and derive governing equations.
+    \item Solve the equations using analytical or numerical methods.
+    \item Analyze the solution to understand the model's behavior.
+    \item Validate the model by comparing predictions with real-world data.
+    \item Use the validated model to derive implications and inform decisions.
+    \item Improve the model if necessary and reiterate.
+\end{itemize}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.65\linewidth]{figures/42.png}
+        \caption{Mathematical Model Process of Engineering Problems}
+        \label{fig:enter-label}
+    \end{figure}
+
+\section{Methods to Solve Engineering Problems}
+
+
+\subsection{Approaches to Engineering Problems}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth]{figures/44.png}
+        \caption{Types of method to solve engineering problems}
+        \label{fig:enter-label}
+    \end{figure}
+
+\subsubsection{Analytical Approach}
+Analytical methods involve deriving exact solutions using formal mathematical techniques such as algebra and calculus. While these methods are highly rigorous and provide deep insight into the underlying principles of a problem, they are often limited to simpler systems with well-defined mathematical structures. Real-world problems, particularly those involving nonlinear or chaotic systems, may render analytical approaches impractical due to their inherent complexity. Examples include:
+\begin{enumerate}
+    \item General Algebraic Equations:
+        \begin{equation}
+            v(t) = \frac{dx(t)}{dt} \label{eq:placeholder}
+        \end{equation}
+    
+        \begin{equation}
+            a(t) = \frac{dv(t)}{dt} = \frac{d^2x(t)}{dt^2} \label{eq:placeholder}
+        \end{equation}
+    
+        \begin{equation}
+            V(t) = R \cdot \frac{dq}{dt} \label{eq:placeholder}
+        \end{equation}
+    \item One-dimensional Heat Equation:
+        \begin{equation}
+            \alpha \frac{\partial^2 T}{\partial x^2} = \frac{\partial T}{\partial t}
+            \label{eq:heat_equation}
+        \end{equation}
+    \item Angular Displacement of a Simple Pendulum:
+        \begin{equation}
+            t = \sqrt{\frac{L}{2g}} \int_{0}^{\theta}\frac{d\theta'}{\sqrt{cos \theta' - cos\theta_{0}}}
+            \label{eq:Angular_Displacement_of_a_Simple_Pendulum}
+        \end{equation}
+\end{enumerate}
+
+\subsubsection{Semi-Analytical Approach}
+Semi-analytical methods bridge the gap between exact solutions and numerical approaches. They combine elements of analytical techniques with assumptions and approximations to handle problems. For example, variational methods are used to find approximate solutions for systems like elastic deformation in structures where exact solutions are impractical. They often provide more accurate solutions than purely numerical methods, especially for problems with complex geometries or boundary conditions. However, these methods are not exact and are not universally applicable to all types of problems. Their effectiveness often depends on the specific nature of the problem, the geometry of the domain, and the form of the governing equations. In some cases, semi-analytical solutions may exhibit convergence issues, especially when dealing with higher-order approximations or problems with strong nonlinearities.\\
+Some examples of semi-analytical methods are:
+\begin{enumerate}
+    \item Energy Methods
+    \item Variational Methods
+    \begin{enumerate}
+        \item Rayleigh-Ritz Method
+        \item Galerkin's Method
+        \item Least Square Method
+        \item Collocation Method
+    \end{enumerate}
+    \item Perturbation Method
+\end{enumerate}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\linewidth]{figures/pictureAEM/Picture3.jpg}
+        \caption{Exact solution vs Approximate solution of pendulum using perturbation method}
+        \label{fig:enter-label}
+    \end{figure}
+
+\subsubsection{Computational Methods}
+Computational numerical methods rely entirely on computational techniques to approximate solutions to problems that cannot be solved analytically. These methods use iterative algorithms and discretization techniques to solve equations or simulate systems. Examples include the finite difference method (FDM) for solving differential equations, the Newton-Raphson method for finding roots of nonlinear equations, and Monte Carlo simulations for probabilistic models. Numerical methods are indispensable for handling real-world problems with complex geometries, boundary conditions, and nonlinearities.\\
+Numerical methods can be classified into two types – direct and indirect numerical methods. Direct numerical methods include numerical integration by Runge-Kutta method and Finite Difference Method (FDM). Indirect methods involve: 
+\begin{enumerate}
+    \item Finite Element Method (FEM)
+    \item Boundary Element Method (BEM)
+    \item Finite Volume Method (FVM)
+    \item Finite Strain Method (FSM)
+    \item Extended Finite Element Method (xFEM)
+\end{enumerate}
+    
+\section{Classification of Engineering Problem}
+Engineering problems can be divided into 3 categories:
+\begin{enumerate}
+    \item Based on physical phenomenon (Governing equations and differential equations)
+    \item Based on physical conditions
+    \item Based on how the physical conditions are prescribed
+\end{enumerate}
+
+
+\subsection{Based on physical phenomenon (Governing equations and differential equations)}
+ A differential equation is an equation which contains one or more terms and the derivatives of one variable (i.e., dependent variable) with respect to the other variable (i.e., independent variable). Equations such as
+\begin{equation}
+\frac{dy}{dx} + 100y = y \label{eq:1.6}
+\end{equation}
+
+\begin{equation}
+    \frac{d^4y}{dx^4} + 10 \frac{d^2y}{dx^2} + 4x^2 y = \sin^{-1}\left(\frac{x}{\sqrt{3}}\right)
+\label{eq:1.7}
+\end{equation}
+
+\begin{equation}
+    \frac{d^4y}{dx^4} + 100\frac{d^2y}{dx^2} + 10x \left(\frac{dy}{dx}\right)^4 = F(x)
+    \label{eq:1.8}
+\end{equation}
+
+\begin{equation}
+    \frac{\partial^2 z}{\partial x^2} + 2 \frac{\partial^2 z}{\partial x \partial y} + \frac{\partial^2 z}{\partial y^2} = 0
+    \label{eq:1.9}
+\end{equation}
+
+which involves differential co-efficient, are called the differential equations.  A differential equation contains derivatives which are either partial derivatives or ordinary
+ derivatives. The derivative represents a rate of change, and the differential equation describes a relationship between the quantity that is continuously varying with respect to the change in another quantity.
+\subsubsection{Classification of Differential Equations}
+Differential equations according to the number of independent variables can be classified as ordinary, and partial. In mathematics, the term \textbf{“Ordinary Differential Equations”} also known as \textbf{ODE} is an equation that contains only one independent variable and one or more of its derivatives with respect to the variable. In other words, the ODE is represented as the relation having one independent variable $x$, the real dependent variable $y$, with some of its derivatives such as $y',y'', ….y^n ,…$with respect to $x$. Equations such as \ref{eq:1.6}, \ref{eq:1.7}, and \ref{eq:1.8} are some example with single independent variable of ODE. Whereas  A \textbf{Partial Differential Equation} commonly denoted as \textbf{PDE} is a differential equation containing partial derivatives of the dependent variable (one or more) with more than one independent variable. A PDE for a function $u(x_1 ,……x_n )$ is an equation of the form
+\begin{equation}
+    f\left(x_1, x_2, .... ,x_n; \frac{\partial u}{\partial x_1},\frac{\partial u}{\partial x_2}, ....., \frac{\partial u}{\partial x_n}\right) = 0
+    \label{eq:placeholder}
+\end{equation}
+\textbf{Order of Differential Equation:} The order of a differential equation is the order of the highest derivative (also known as differential coefficient) present in the equation. Example:
+\begin{equation}
+    \frac{d^3x}{dx^3} + 3x\frac{dy}{dx} = e^y
+    \label{eq:order}
+\end{equation}
+In this equation, the order of the highest derivative is 3, hence this is a third-order differential equation.\\
+\textbf{Degree of Differential Equation: }The degree of the differential equation is represented by the power of the highest-order derivative in the given differential equation. The differential equation must be a polynomial equation in derivatives for the degree to be defined. Example:
+\begin{equation}
+    \frac{d^4y}{dx^4} + \left(\frac{d^2y}{dx^2}\right)^2 - 3\frac{dy}{dx} + y = 9
+\end{equation}
+Here, the exponent of the highest-order derivative is one, and the given differential equation is a polynomial equation in derivatives. Hence, the degree of this equation is 1.\\
+\textbf{Based on coefficient the differential equation are two types:}
+\begin{enumerate}
+    \item Differential equation with constant coefficient\\
+    Example: $\frac{d^2y}{dx^2}+4\frac{dy}{dx}+6y=100$
+    \item Differential equation with variable coefficient\\
+    Example: $\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 100 - u(x,y)$
+\end{enumerate}
+\textbf{Based on linearity, the differential equation has two types}
+\begin{enumerate}
+    \item Linear Differential Equation
+    \item Non-linear Differential Equation
+\end{enumerate}
+A linear differential equation can be written in the form
+\begin{equation}
+    F_n(x) \frac{d^n y}{dx^n} + F_{n-1}(x) \frac{d^{n-1} y}{dx^{n-1}} + ... + F_2(x) \frac{d^2 y}{dx^2} + F_1(x)\frac{dy}{dx} + F_0(x)y = G(x)
+    \label{eq:1.13}
+\end{equation}
+where $F_i(x)$ and $G(x)$ are functions of $x$. Otherwise, the differential equation is nonlinear.\\
+\textbf{Based on homogeneity, the differential equation has two types}
+\begin{enumerate}
+    \item Homogeneous ($G(x)=0$ in equation \ref{eq:1.13})
+    \item Non-Homogeneous ($G(x)\neq0$ in equation \ref{eq:1.13})
+\end{enumerate}
+\subsection{Based On Physical Conditions}
+Based on physical conditions, engineering problems can be classified into three types.
+\begin{enumerate}
+    \item Initial Value Problem (IVP)
+    \item Boundary value problem (BVP)
+    \item Initial-Boundary Value Problem (IBVP)
+\end{enumerate}
+
+\textbf{Initial Value Problem (IVP)} focuses on solving a differential equation where the solution is determined by specifying the initial conditions of the dependent variable(s) at a specific point. These initial conditions typically represent the state of the system at the beginning of the process (e.g., time $t=0$). IVPs are often used to model time-dependent problems and are governed by ordinary differential equations (ODEs) or time-dependent partial differential equations (PDEs).\\
+\textbf{Example: 1}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/20.png}
+        \caption{Spring Mass System}
+        \label{fig:enter-label}
+    \end{figure}
+The governing equation is:
+\begin{equation}
+m \frac{d^2x}{dt^2} + kx = 0 \quad \text{at } t = 0, \quad x = 0, \quad \text{and} \quad \dot{x} = 0
+\label{eq:placeholder}
+\end{equation}
+
+\textbf{Example: 2}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/21.png}
+        \caption{Beam Deflection System}
+        \label{fig:enter-label}
+    \end{figure}
+
+
+\begin{equation}
+y'= \frac{dy}{dx}  \quad \text{at} \quad y(0)=0
+\label{eq:placeholder}
+\end{equation}
+
+
+\noindent\textbf{Boundary value problem (BVP)} involves solving a differential equation where the solution is determined by specifying the boundary conditions at two or more points within the domain. Unlike IVPs, BVPs often focus on problems that are not explicitly time-dependent, such as steady-state systems.
+\textbf{Example: 1}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/22.png}
+        % \caption{name}
+        \label{fig:enter-label}
+    \end{figure}
+
+The boundary conditions are: at $x=a$, $y=b$ and $y=b$, $y'=0$, $y=0$
+
+\textbf{Example: 2}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.6\linewidth]{figures/23.png}
+        % \caption{Name}
+        \label{fig:enter-label}
+    \end{figure}
+
+
+\textbf{Initial-Boundary Value Problem (IBVP)} combines the features of both IVPs and BVPs, addressing problems that are time-dependent and require both initial conditions and boundary conditions for a unique solution. These problems are governed by partial differential equations (PDEs) with time and spatial variables.
+
+\textbf{Example: 1}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/24.png}
+        % \caption{Name}
+        \label{fig:enter-label}
+    \end{figure}
+
+The governing equation is:
+\begin{equation}
+\frac{\partial T}{\partial t} = \frac{K}{\rho c_p} \frac{\partial^2 T}{\partial x^2}
+\implies\frac{\partial T}{\partial t} = \alpha \frac{\partial^2 T}{\partial x^2}
+\label{eq:placeholder}
+\end{equation}
+The boundary conditions are: $T(x_1,t)=100° C$, $\frac{\partial T}{\partial x}|_{x_2,t} = 0$, and $T(x,0) = T_0$
+
+\begin{table}[h]
+    \centering
+    \caption{Differences Between IVP, BVP, and IBVP}
+    \label{tab:difference_ivp_bvp_ibvp}
+    \begin{tabular}{p{3.75cm}p{3.75cm}p{3.75cm}p{3.75cm}}
+    \hline
+    \textbf{Feature} & \textbf{IVP} & \textbf{BVP} & \textbf{IBVP} \\ \hline
+    Time Dependence & Yes & Not necessarily & Yes \\ \hline
+    Domain Conditions & Initial conditions at $t = 0$ & Boundary conditions at spatial boundaries & Both initial and boundary conditions \\ \hline
+    Equations Governed & ODEs or time-dependent PDEs & ODEs or steady-state PDEs & Time-dependent PDEs \\ \hline
+    Example & Population growth & Steady-state heat conduction & Transient heat conduction \\ \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Based On How The Physical Conditions Are Prescribed}
+Depending on prescribed physical condition boundary value problem can be classified into four types.
+\begin{enumerate}
+    \item \textbf{Dirichlet Boundary Condition (Prescribed Value):} When all the physical conditions are expressed in terms of known value of the dependent variable. It is also referred to as fixed boundary condition or boundary condition of the first type.\\
+    \textbf{Example: 1}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/25.png}
+        \caption{Heat-Conduction in a Slender Rod}
+        \label{fig:enter-label}
+    \end{figure}
+    
+    \textbf{Example: 2}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/26.png}
+        \caption{Steady-State Condition for a 1D Block}
+        \label{fig:enter-label}
+    \end{figure}
+    $T(x,d)=T_1; \quad T(b,y)=T_2; \quad T(x,c)=T_3; \quad \text{and} \quad T(a,y)=T_4$
+    \item \textbf{Neumann Boundary Condition (Prescribed Gradient):} When all the prescribed conditions are in terms of know value of the derivative or gradient of the dependent variable at the boundary. It is also called the boundary condition of the second type.\\
+    \textbf{Example: 1}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/27.png}
+        \caption{Heat-Conduction in a Slender Rod}
+        \label{fig:enter-label}
+    \end{figure}
+Heat-Conduction in a Slender Rod, $\quad \bar{q}=q_o\quad \text{or} \quad -q_0=k\frac{dT}{dx} \quad \text{or} \quad \frac{dT}{dx}=-\frac{q_0}{k}$ 
+    
+    \item \textbf{Robin (Mixed) Boundary Condition:} It is a linear combination of the dependent variable and its derivative is prescribed. It is also know as third type boundary condition. It can be represented in the form $aU+bU'=c$ and can have three different combinations:
+    \begin{enumerate}
+        \item Part of the boundary conditions are identified with Dirichlet type physical conditions, and the remaining ones are Numan type.
+        \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/31.png}
+        % \caption{Name}
+        \label{fig:enter-label}
+        \end{figure}
+        \item When one or more of the physical conditions are expressed in terms of two or more individual boundary conditions – one of them is Dirichlet type and the remaining ones are of Numan type. It is also known as Cauchy boundary condition.
+        \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/32.png}
+        % \caption{Name}
+        \label{fig:enter-label}
+        \end{figure}
+        Rigidly fixed end condition at the left. Therefore deflection is zero, $y_{(x=0)} = 0\quad$ and rotation is restricted$\quad \theta= \frac{dy}{dx}|_{x=0} = 0 $
+        \item When one or more of the physical conditions are expressed as a linear combination of dependent variables. These types of physical conditions are the most general way of expressing conditions. These types of boundary conditions are known as Robin Boundary Condition.
+        \begin{equation}
+            \alpha_1 u(a)+\alpha_2 u' (a)=\alpha_3
+        \end{equation}
+        \begin{equation}
+            \beta_1 u(a)+\beta_2 u' (a)=\beta_3
+        \end{equation}
+        Special case 1: Numann Type ($\alpha_1=0$)
+        \begin{equation}
+            u'(a) = \frac{\alpha_3}{\alpha_2} = \bar{\alpha}_3
+        \end{equation}
+        Special Case 2: Dirichlet Type ($\alpha_2=0$)
+        \begin{equation}
+            u(a) = \frac{\alpha_3}{\alpha_2} = \alpha_3
+        \end{equation}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/34.png}
+        % \caption{Name}
+        \label{fig:enter-label}
+    \end{figure}
+
+        
+    \end{enumerate}
+    \item Example Problem for Physical Interpretation of a System
+    
+    \textbf{Problem: 1.1}\\
+    With necessary sketches, give the  physical interpretation as well as the characterization of following BVP.
+    $$u_{xx} + u_{yy} = 0 \quad [0<x<1, 0<y<1]$$
+    The boundary conditions are
+    $u(x,1) = 100;$
+    $u_x(0,y) = 0;$
+    $u_x(1,y) = 0;$
+    $u_y(x,0) - h[u(x, 0)-u_0] = 0; \quad \text{and} \quad 0 \le x \le 1, 0 \le y \le 1$\\
+    \textbf{Solution:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/35.png}
+    
+        \label{fig:enter-label}
+    \end{figure}
+   \textbf{Problem: 1.2}\\ 
+   Suppose a long metallic rod laterally insulated has an initial temperature of 20°C but immediately thereafter has one end fixed at 50°C. The rest of the rod is immersed in a liquid solution of temperature 30°C. With necessary illustration, give the mathematical modelling of the physical problem.\\
+   \textbf{Solution:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/36.png}
+        \label{fig:enter-label}
+    \end{figure}
+$\frac{\partial}{\partial x} \left( k \frac{\partial T}{\partial x}\right) + g(x) - h(T-T_{\infty}) = \rho C_p \frac{\partial T}{\partial t}$
+$\Rightarrow \frac{\partial T}{\partial t} = \left(\frac{k}{\rho C_p}\right)\frac{\partial^2 T}{\partial x^2}$\\
+$\Rightarrow T_t = \alpha^2 T_{xx} \quad \text{where,} \quad\alpha=\sqrt{\frac{k}{\rho C_p}}$\\
+Initial value condition:$u(x,0)=20°C$\\
+Boundary condition:$T(0,t)=50°C$\\
+$K \frac{\partial T}{\partial x} =- h[T(L, t)-30] = 0$
+$\implies \frac{\partial T}{\partial x} = -\frac{h}{K}[T(L,t)-30]$
+$\implies T_x = -\frac{h}{K}[T(L,t)-30]$
+
+
+    
+    \end{enumerate}
+
+    
+\subsection{Criteria of Non-linear Engineering Problems}
+A physical problem can be identified as non-linear if either one or both of the following cases are encountered:
+    \begin{enumerate}
+        \item The differential equations that govern the physical phenomena is non-linear.
+        \item One or more of the physical conditions associated with the phenomenon is non-linear, i.e, if either one of the boundary conditions or initial conditions is non-linear then the problem is non-linear.  
+    \end{enumerate}
+\subsubsection{Classification of non-linearity in engineering problems}
+\begin{itemize}
+    \item \textbf{Material non-linearity problems:} Material non-linearity occurs when material properties are not linear. For instance, Stress-strain variation beyond linear elastic region or thermal conductivity variation with temperature.
+        \begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.3\linewidth}
+        \includegraphics[width=\linewidth]{figures/pictureAEM/vdfb.jpg}
+        \caption{Mild Steel Material}
+        \label{fig:figureval}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.3\linewidth}
+        \includegraphics[width=\linewidth]{figures/pictureAEM/wvas.png}
+        \caption{Concrete}
+        \label{fig:figurelv}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.3\linewidth}
+        \includegraphics[width=\linewidth]{figures/Rubber-Curve-1.jpg}
+        \caption{Visco-elastic Material}
+        \label{fig:figurelv}
+    \end{subfigure}
+     \caption{Stress-Strain curve}
+    \label{fig:three-figures}
+\end{figure}
+\textbf{Analysis of beams}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/pictureAEM/37.png}
+        % \caption{Name}
+        \label{fig:enter-label}
+    \end{figure}
+
+$$\frac{d^2y}{dx^2} \propto M\\
+\Rightarrow \frac{d^2y}{dx^2} = \frac{1}{EI}M \\
+\Rightarrow M(x) = EI \frac{d^2y}{dx^2}$$\\
+Here, E is the function of $y$. $f=E(y)$. So, Non-linear problem.
+
+\item \textbf{Geometric non-linearity:} This occurs when the geometry of the structure changes significantly under load, tthermal stress, chemical changes or any other external changes. Examples include: 
+\begin{itemize}
+    \item \textbf{Large deformations:} The displacements and strains are large enough to significantly alter the structure's geometry.
+    \item \textbf{Buckling:} A sudden change in the structure's shape due to compressive loads.
+    \item Non-uniform thermal expansion.
+\end{itemize}
+\textbf{Geometric non-linearity in beams:}
+It occurs when the shape or location of the beam changes which in turn affects stiffness or loading. Where equation shows the non-linear strain components in x, y, and z directions, and equation shows the non-linear shear strain components.
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/38.png}
+        % \caption{Name}
+        \label{fig:enter-label}
+    \end{figure}
+The governing equations are:\\
+Normal strain in x-direction:
+\begin{equation}
+    \epsilon_x = \frac{\partial u}{\partial x} + \frac{1}{2} \left[ \left( \frac{\partial u}{\partial x} \right)^2 + \left( \frac{\partial v}{\partial x} \right)^2 + \left( \frac{\partial w}{\partial x} \right)^2 \right]
+    \label{eq:placeholder}
+\end{equation}
+Normal strain in y-direction:
+\begin{equation}
+    \epsilon_y = \frac{\partial v}{\partial y} + \frac{1}{2} \left[ \left( \frac{\partial u}{\partial y} \right)^2 + \left( \frac{\partial v}{\partial y} \right)^2 + \left( \frac{\partial w}{\partial y} \right)^2 \right]
+    \label{eq:placeholder}
+\end{equation}
+
+
+Normal strain in z-direction:
+\begin{equation}
+\epsilon_z = \frac{\partial w}{\partial z} + \frac{1}{2} \left[ \left( \frac{\partial u}{\partial z} \right)^2 + \left( \frac{\partial v}{\partial z} \right)^2 + \left( \frac{\partial w}{\partial z} \right)^2 \right]
+\label{eq:placeholder}
+\end{equation}
+Shear strain in xy-plane: 
+\begin{equation}
+\delta_{xy} = \frac{\partial u}{\partial y} + \frac{\partial v}{\partial x} + \frac{\partial u}{\partial x} \cdot \frac{\partial u}{\partial y} +\frac{\partial v}{\partial x} \cdot \frac{\partial v}{\partial y}+ \frac{\partial w}{\partial x} \cdot \frac{\partial w}{\partial y}
+\label{eq:placeholder}
+\end{equation}
+Shear strain in yz-plane: 
+\begin{equation}
+\delta_{yz} = \frac{\partial v}{\partial z} + \frac{\partial w}{\partial y} + \frac{\partial u}{\partial y} \cdot \frac{\partial u}{\partial z} + \frac{\partial v}{\partial y} \cdot \frac{\partial v}{\partial z} + \frac{\partial w}{\partial y} \cdot \frac{\partial w}{\partial z}
+\label{eq:placeholder}
+\end{equation}
+Shear strain in xz-plane: 
+\begin{equation}
+\delta_{zx} = \frac{\partial w}{\partial x} + \frac{\partial v}{\partial z} + \frac{\partial u}{\partial x} \cdot \frac{\partial u}{\partial z} + \frac{\partial v}{\partial x} \cdot \frac{\partial v}{\partial z} + \frac{\partial w}{\partial x} \cdot \frac{\partial w}{\partial z}
+\label{eq:placeholder}
+\end{equation}
+
+\item \textbf{Combined material and geometric non-linearity:} In many real-world scenarios, both material and geometric non-linearities are present simultaneously. These problems are often more complex due to the interaction between the two sources of non-linearity and Requires advanced numerical methods for accurate simulation (e.g., FEM, FVM etc.). Examples include large deflection of beams and structural behavior of composites under heat and stress.\\
+\textbf{Large deflection of beams:}
+\begin{equation}
+    EI \frac{d^2y}{dx^2} = \left[ 1 + \left(\frac{d^2y}{dx^2} \right)^2 \right]^{\frac{3}{2}} M \cdot (x)
+\end{equation}
+Here, $E$ varries with $y$, and a large deformation causes a geometric non-linearity. So, it is a combined material and geometric non-linearity.
+
+\item \textbf{Non-linear physical condition: }Non-linear physical conditions refer to scenarios in engineering where the response of a system is not directly proportional to the input leading to complex behaviors and phenomena. These conditions occur when the governing equations of the system exhibit non-linear behavior. Non-linear physical conditions can arise due to a variety of factors, including material properties, geometry, boundary conditions, or external forces. Examples of Nonlinear Physical Conditions:
+\begin{enumerate}
+    \item Nonlinear Elasticity
+    \item Fluid Turbulence
+    \item Chaos Theory
+    \item 1D coupled conduction and convection in a rod
+
+\end{enumerate}
+\textbf{Example:1}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/39.png}
+        \caption{	1D coupled conduction and convection in a rod}
+        \label{fig:enter-label}
+    \end{figure}
+The governing equation:$\quad\frac{\partial T}{\partial t}=\alpha \frac{\partial^2T}{\partial x^2}; \quad \frac{d^2T}{dt^2}=0 \quad \text{[Steady State]}$\\
+The boundary conditions are at $x=a, \quad h(T_a-T_\infty)=k\frac{dT}{dx}|_{x=a}$ and at $x=b, \quad T_b=100$°C\\
+\textbf{Example:2}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/40.png}
+        \caption{A cantilever beam with uniformly distributed load and a spring support at one end}
+        \label{fig:enter-label}
+    \end{figure}
+
+The governing equation:$\quad\frac{d^2}{dx^2}(EI\frac{d^2 y}{dx^2})=q(x)$\\
+The boundary conditions are at $x=L, EI\frac{d^2 y}{dx^2}|_{x=L}=ky|_{x=L} \implies M|_L=0  \implies EI\frac{d^2 y}{dx^2}|_{x=L}=0$\\
+    
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.4\linewidth}
+        \includegraphics[width=\linewidth]{figures/487930.png}
+        \caption{Ideal Spring}
+        \label{fig:figureval}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.4\linewidth}
+        \includegraphics[width=\linewidth]{figures/image001.jpg}
+        \caption{Experimental case}
+        \label{fig:figurelv}
+    \end{subfigure}
+     \caption{Force-dicplacement relationship}
+    \label{fig:three-figures}
+\end{figure}
+
+\subsection{Classification of Energy Problems based on the Nature of Dependent or Field Variables}
+Based on the nature of dependent or field variables energy problems are 2 types.
+\begin{enumerate}
+    \item Vector field problems
+    \begin{itemize}
+        \item Analysis of thick plates
+        \item Three-dimensional analysis of thermo-elastic problems
+        \item Vibrational problems
+        \item Displacement based
+    \end{itemize}
+    \item Scalar field problem
+    \begin{itemize}
+        \item A large class of problems of our Engineering interest are of Scalar field problem
+        \item Dependent variable are scalar in nature for example temperature, stress function, stream function, electrical potential, etc.
+        \item A clear difference between these two categories is that a multidimensional problem of scalar field is modeled by a single variable.
+        \item Almost all the scalar field problems are realized as special case of General Helmholtz's equation.
+        \begin{equation}
+            \frac{\partial }{\partial x} \left( k_x \frac{\partial u}{\partial x} \right) + \frac{\partial }{\partial y} \left( k_y \frac{\partial u}{\partial y} \right) + \frac{\partial }{\partial z} \left( k_z \frac{\partial u}{\partial z} \right) + \lambda^2 u + G(x, y, z) = 0
+        \end{equation}
+        Here $u = u(x,y,z)$ is the field variable (scalar quantity) and  $k_x, k_y, k_z$ are Directional physical property of the problem. Either they are constant or function of independent variables. For most of practical problems $k_x, k_y, k_z>0$. When $k_x=k_y=k_z$ the material will be Isotropic. Whereas is the case of $k_x,k_y,k_z$ are not constant the material will be Non-homogenous. And if the $k_x,k_y,k_z$ are constant but not equal the material will be Anisotropic.
+    \end{itemize}
+\end{enumerate}
+
+
+\subsubsection{Exmples of Scale Field Problems}
+
+\begin{enumerate}
+     
+
+\item \textbf{Ground water flow or seapage flow}\\
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/41.png}
+        \caption{Seapage flow}
+        \label{fig:enter-label}
+    \end{figure}
+\noindent The governing equation is:
+\begin{equation}
+    \frac{\partial}{\partial x}(k_x\frac{\partial \phi}{\partial x})+\frac{\partial}{\partial y}(k_y\frac{\partial \phi}{\partial y})=0
+\end{equation}
+Where $k_x$ is hydraulic conductivity in $x$-direction, $k_y$ is hydraulic conductivity in $y$-direction, and $\phi$ is the hydraulic head or potential. The boundary conditions are:
+\begin{itemize}
+    \item Source variable, $G=0$
+    \item Velocity, $u_x=-k_x\frac{\partial\phi}{\partial x} \quad \text{and} \quad u_y=-k_y\frac{\partial\phi}{\partial y}=0$
+\end{itemize}
+
+\item\textbf{Incompressible and irrotational fluid flow}\\
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/43.png}
+        \caption{Incompressible and irrotational fluid flow}
+        \label{fig:enter-label}
+    \end{figure}
+\noindent The governing equation:
+\begin{equation}
+    \frac{\partial^2 \psi}{\partial x^2} + \frac{\partial^2 \psi}{\partial y^2} = 0
+\end{equation}
+where $\psi$ is the stream function and the boundary conditions are:
+\begin{itemize}
+    \item $\psi =0 \quad \text{along the streamline}$
+    \item $u_x=\frac{\partial\psi}{\partial x}=0 \quad \text{and} \quad u_y=\frac{\partial\psi}{\partial y}=0$
+\end{itemize}
+    
+\item\noindent\textbf{Electric field problem}\\
+The governing equation:
+\begin{equation}
+    \epsilon \left(\frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2}\right) = - p_v
+\end{equation}
+where $\phi$ is electric potential, $\epsilon$ is the electrical permitivity of the material and $p_v$ is the volumetric charge density. The boundary conditions are:
+\begin{itemize}
+    \item Source variable, $G(x, y)=-p_v=\text{constant}$
+    \item $\phi = a,\quad \phi =b \quad \text{and} \quad \phi=\text{constant}$
+\end{itemize}
+
+
+\item\noindent\textbf{Magnetic field problem}\\
+The governing equation:
+\begin{equation}
+    \mu \left(\frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2}\right) = 0
+\end{equation}
+where $\phi$ is magnetic potential and $\mu$ is magnetic permitivity. The boundary conditions are:
+\begin{itemize}
+    \item Source variable, $G(x, y)=0$
+    \item $\phi = \text{constant} \quad \text{and} \quad \frac{\partial\phi}{\partial x}=0$
+\end{itemize}
+\end{enumerate}
